@@ -1,0 +1,4 @@
+django>=4.2,<5.0
+cryptography>=41.0
+matplotlib>=3.7
+numpy>=1.24

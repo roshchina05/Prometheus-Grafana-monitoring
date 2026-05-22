@@ -1,0 +1,37 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: encryption-pod
+  labels:
+    app: encryption
+spec:
+  containers:
+  - name: web
+    image: kontieiniershifrovaniiaroshchinakp-23-17-main-web:latest
+    imagePullPolicy: Never
+    ports:
+    - containerPort: 8000
+  - name: db
+    image: postgres:16
+    env:
+    - name: POSTGRES_DB
+      value: encryption_db
+    - name: POSTGRES_USER
+      value: admin
+    - name: POSTGRES_PASSWORD
+      value: secret123
+    ports:
+    - containerPort: 5432
+  - name: nginx
+    image: nginx:latest
+    ports:
+    - containerPort: 80
+  - name: pgadmin
+    image: dpage/pgadmin4:latest
+    env:
+    - name: PGADMIN_DEFAULT_EMAIL
+      value: admin@example.com
+    - name: PGADMIN_DEFAULT_PASSWORD
+      value: admin
+    ports:
+    - containerPort: 80
